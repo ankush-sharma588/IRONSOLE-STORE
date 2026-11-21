@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>IronSole | Admin Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0d1117;--panel:#151c25;--panel2:#1b2531;--line:#2b3745;--text:#f2f5f8;--muted:#9ba9b8;--accent:#ff6b35;--ok:#38b56b;--warn:#f0b74d;--bad:#ed6a6a}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;font-weight:650}button:disabled{opacity:.55;cursor:not-allowed}.primary{background:var(--accent);color:#fff}.secondary{background:#263342;color:var(--text);border:1px solid var(--line)}.danger{background:#53272c;color:#ffd7d7}.muted{color:var(--muted)}
+    .login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.login-card{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:0 22px 80px #0006}.brand{font-weight:800;letter-spacing:.16em;color:var(--accent);font-size:22px}.login-card h1{margin:16px 0 6px}.field{display:grid;gap:7px;margin:16px 0}.field label{color:var(--muted);font-size:13px}.field input,.field select,.stock-input,.filter{width:100%;background:#0e151d;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:12px}.login-card button{width:100%;margin-top:8px}.error{color:#ff9999;min-height:20px}
+    .app{display:none;min-height:100vh}.topbar{height:70px;background:#111923;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,48px);position:sticky;top:0;z-index:4}.topbar-right{display:flex;align-items:center;gap:12px}.layout{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100vh - 70px)}aside{border-right:1px solid var(--line);padding:24px 14px}.nav-btn{display:flex;width:100%;text-align:left;gap:12px;margin:4px 0;background:transparent;color:var(--muted);padding:13px}.nav-btn.active,.nav-btn:hover{background:var(--panel2);color:#fff}.content{padding:30px;max-width:1500px;width:100%;margin:auto}.page-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}.page-head h1{margin:0;font-size:25px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:26px;margin-top:8px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 15px}.toolbar .filter{max-width:240px}.tab-panel{display:none}.tab-panel.active{display:block}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}table{width:100%;border-collapse:collapse;min-width:850px}th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;background:#18212b}td{font-size:13px}.pill{display:inline-block;border-radius:99px;padding:5px 8px;font-size:11px;font-weight:700;background:#28384a;color:#cbd8e5}.pill.good{background:#143b2a;color:#8de1ad}.pill.warn{background:#483719;color:#ffdb8c}.pill.bad{background:#48262a;color:#ffabab}.actions{display:flex;gap:7px;flex-wrap:wrap}.actions button{font-size:11px;padding:8px 10px}.order-items{color:var(--muted);line-height:1.55;max-width:260px}.product-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}.product-card summary{display:flex;align-items:center;justify-content:space-between;padding:15px 17px;cursor:pointer;font-weight:650;gap:12px}.product-card summary small{font-weight:400;color:var(--muted)}.variant-table{width:100%;min-width:600px}.variant-table th,.variant-table td{padding:10px 14px}.stock-input{max-width:120px;padding:8px}.notice{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--muted);margin-bottom:16px}.empty{padding:38px;text-align:center;color:var(--muted)}.toast{position:fixed;right:18px;bottom:18px;background:#1f3e2c;border:1px solid #32784c;padding:13px 17px;border-radius:10px;z-index:20;display:none;max-width:min(420px,calc(100vw - 36px))}.qr-modal{display:none;position:fixed;inset:0;background:#000b;z-index:30;place-items:center;padding:18px}.qr-card{background:white;color:#111;border-radius:16px;padding:22px;text-align:center;max-width:380px;width:100%}.qr-card img{width:300px;max-width:100%;display:block;margin:14px auto}.qr-card p{overflow-wrap:anywhere;font-size:12px;color:#555}.qr-card button{margin:5px}
+    @media(max-width:900px){.layout{grid-template-columns:1fr}aside{display:flex;gap:6px;overflow:auto;padding:10px;border-right:0;border-bottom:1px solid var(--line)}.nav-btn{white-space:nowrap;width:auto;margin:0}.content{padding:18px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:520px){.topbar{height:60px}.topbar .brand{font-size:16px}.topbar-right span{display:none}.content{padding:14px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:21px}.page-head{align-items:flex-start}.page-head h1{font-size:21px}}
+  
+    @media print {
+      body * { visibility: hidden !important; }
+      #qr-modal, #qr-modal * { visibility: visible !important; }
+      #qr-modal { display: grid !important; position: absolute; inset: 0; background: #fff; padding: 0; }
+      #qr-modal .qr-card { box-shadow: none; max-width: 100%; }
+      #qr-modal button { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <section class="login-wrap" id="login-screen">
+    <form class="login-card" id="login-form">
+      <div class="brand">IronSole / ADMIN</div>
+      <h1>Store control panel</h1>
+      <p class="muted">A one-time sign-in code will be sent to your authorised admin email through Brevo.</p>
+      <div class="field"><label for="login-email">Admin email</label><input id="login-email" type="email" autocomplete="username" required></div>
+      <button class="secondary" type="button" id="send-otp-button">Send email code</button>
+      <div class="field" id="otp-field" hidden><label for="login-otp">Six-digit email code</label><input id="login-otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></div>
+      <p class="error" id="login-error" role="alert"></p>
+      <button class="primary" type="submit" id="login-button" disabled>Verify and sign in</button>
+      <p class="muted" style="font-size:12px;margin-top:18px">Only the email configured as ADMIN_EMAIL on the backend can enter this control panel.</p>
+    </form>
+  </section>
+
+  <div class="app" id="admin-app">
+    <header class="topbar"><div class="brand">IronSole <span style="color:#9ba9b8;font-weight:500;letter-spacing:0">/ CONTROL</span></div><div class="topbar-right"><span class="muted" id="admin-email"></span><button class="secondary" id="refresh-button">Refresh</button><button class="secondary" id="logout-button">Sign out</button></div></header>
+    <div class="layout">
+      <aside>
+        <button class="nav-btn active" data-tab="overview">▦ Overview</button>
+        <button class="nav-btn" data-tab="orders">▤ Orders</button>
+        <button class="nav-btn" data-tab="inventory">▣ Inventory</button>
+      </aside>
+      <main class="content">
+        <section class="tab-panel active" id="overview-panel">
+          <div class="page-head"><div><h1>Overview</h1><p class="muted">Store orders, payments and stock at a glance.</p></div></div>
+          <div class="stats">
+            <div class="stat"><span>Total orders</span><strong id="stat-orders">—</strong></div>
+            <div class="stat"><span>Paid revenue</span><strong id="stat-revenue">—</strong></div>
+            <div class="stat"><span>Units in stock</span><strong id="stat-stock">—</strong></div>
+            <div class="stat"><span>Low-stock variants (5 or less)</span><strong id="stat-low-stock">—</strong></div>
+          </div>
+          <div class="notice">Payment safety: Razorpay orders are marked paid only after server-side verification or a valid captured-payment webhook.</div>
+          <div class="panel"><h3 style="margin-top:0">Fulfilment workflow</h3><p class="muted" style="line-height:1.8;margin-bottom:0">Online orders move from Razorpay capture to processing; COD orders are confirmed after any required shipping fee is paid online (or immediately when shipping is free). Both then move through packed → out for delivery. Staff must record COD collection before the customer delivery QR can confirm receipt. Stock remains reserved until an explicit cancellation or release. A late captured payment is placed on an inventory hold until stock is reconciled. Only the customer delivery QR can mark the order delivered.</p></div>
+        </section>
+
+        <section class="tab-panel" id="orders-panel">
+          <div class="page-head"><div><h1>Orders</h1><p class="muted">Review confirmed gateway payments and manage fulfilment.</p></div></div>
+          <div class="toolbar"><select class="filter" id="order-filter"><option value="">All order statuses</option><option>PENDING_PAYMENT</option><option>CONFIRMED</option><option>PAID</option><option>PROCESSING</option><option>PACKED</option><option>OUT_FOR_DELIVERY</option><option>DELIVERED</option><option>CANCELLED</option><option>REFUNDED</option></select><button class="secondary" id="orders-refresh">Reload orders</button></div>
+          <div id="orders-container" class="table-wrap"><div class="empty">Loading orders…</div></div>
+        </section>
+
+        <section class="tab-panel" id="inventory-panel">
+          <div class="page-head"><div><h1>Inventory management</h1><p class="muted">Set available stock for each product, size and colour variant.</p></div></div>
+          <div class="notice">The catalogue is imported automatically from your storefront. Initial stock is set to zero. Set the real quantities below before accepting orders.</div>
+          <div class="toolbar"><input class="filter" id="inventory-search" type="search" placeholder="Search product name or ID"><button class="secondary" id="inventory-refresh">Reload inventory</button></div>
+          <div id="inventory-summary" class="muted" style="margin-bottom:12px"></div>
+          <div id="inventory-container"><div class="empty">Loading inventory…</div></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="qr-modal" id="qr-modal" role="dialog" aria-modal="true" aria-label="Delivery verification QR"><div class="qr-card"><h2 style="margin:0">Customer delivery QR</h2><p>Show this QR to the customer. They can scan it to verify their order and confirm receipt.</p><img id="delivery-qr-image" alt="Delivery verification QR code"><p id="delivery-qr-order"></p><p id="delivery-qr-expiry"></p><button class="primary" id="print-qr">Print QR</button><button class="secondary" id="close-qr">Close</button></div></div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="/js/api-config.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

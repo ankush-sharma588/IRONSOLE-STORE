@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - IronSole</title>
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/buttons.css">
+    <link rel="stylesheet" href="/css/navigation.css">
+    <link rel="stylesheet" href="/css/sections.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="/css/sheo-experience.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .cart-section {
+            padding: 120px 0 80px;
+            min-height: 60vh;
+        }
+        .cart-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 48px;
+        }
+        .cart-items {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 32px;
+        }
+        .cart-item {
+            display: flex;
+            gap: 16px;
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        .item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .item-details {
+            flex: 1;
+        }
+        .item-name {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .item-options {
+            font-size: 14px;
+            color: var(--muted-foreground);
+            margin-bottom: 8px;
+        }
+        .item-controls {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border: 2px solid var(--accent);
+            background: var(--card);
+            color: var(--accent);
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        .qty-btn:hover {
+            background: var(--accent);
+            color: white;
+        }
+        .item-price {
+            font-weight: bold;
+            color: var(--accent);
+        }
+        .remove-btn {
+            background: #ff4444;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .remove-btn:hover {
+            background: #cc0000;
+            transform: scale(1.1);
+        }
+        .cart-summary {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 32px;
+            height: fit-content;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+        .summary-total {
+            font-size: 20px;
+            font-weight: bold;
+            border-top: 1px solid var(--border);
+            padding-top: 16px;
+        }
+        .empty-cart {
+            text-align: center;
+            padding: 80px 20px;
+        }
+        @media (max-width: 768px) {
+            .cart-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <img src="/images/background/logo.png" alt="IronSole" class="logo-img">
+                    <span class="logo-text">IronSole</span>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="shop.html" class="nav-link">Shop</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </div>
+                
+                <div class="nav-actions">
+                    <button class="icon-btn cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Section -->
+    <section class="cart-section">
+        <div class="container">
+            <h1 style="margin-bottom: 48px;">Shopping <span class="metallic-text">Cart</span></h1>
+            
+            <div id="cart-content">
+                <div class="empty-cart">
+                    <i class="fas fa-shopping-cart" style="font-size: 64px; color: var(--muted-foreground); margin-bottom: 24px;"></i>
+                    <h2>Your cart is empty</h2>
+                    <p style="color: var(--muted-foreground); margin-bottom: 32px;">Add some products to get started</p>
+                    <a href="shop.html" class="btn btn-hero">Continue Shopping</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <img src="/images/background/logo.png" alt="IronSole" class="footer-logo">
+                        <span class="footer-brand-text">IronSole</span>
+                    </div>
+                    <p class="footer-description">
+                        Engineered for Endurance. Step Into Strength with premium athletic footwear.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="shop.html">Shop All</a>
+                        <a href="about.html">About Us</a>
+                        <a href="contact.html">Contact</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 IronSole. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/navigation.js"></script>
+    <script src="/js/cart.js"></script>
+    <script>
+        // Cart page functionality
+        function displayCart() {
+            let cart = [];
+            try { const saved = JSON.parse(localStorage.getItem('ironSoleCart') || '[]'); cart = Array.isArray(saved) ? saved : []; } catch { cart = []; }
+            const cartContent = document.getElementById('cart-content');
+            
+            if (cart.length === 0) {
+                cartContent.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart" style="font-size: 64px; color: var(--muted-foreground); margin-bottom: 24px;"></i>
+                        <h2>Your cart is empty</h2>
+                        <p style="color: var(--muted-foreground); margin-bottom: 32px;">Add some products to get started</p>
+                        <a href="shop.html" class="btn btn-hero">Continue Shopping</a>
+                    </div>
+                `;
+                return;
+            }
+            
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = subtotal > 2000 ? 0 : 99;
+            const tax = Math.round(subtotal * 0.18);
+            const total = subtotal + shipping + tax;
+            
+            cartContent.innerHTML = `
+                <div class="cart-container">
+                    <div class="cart-items">
+                        <h3 style="margin-bottom: 24px;">Cart Items (${cart.length})</h3>
+                        ${cart.map(item => `
+                            <div class="cart-item">
+                                <img src="${item.image}" alt="${item.name}" class="item-image">
+                                <div class="item-details">
+                                    <div class="item-name">${item.name}</div>
+                                    <div class="item-options">Size: ${item.size} | Color: ${item.color}</div>
+                                    <div class="item-controls">
+                                        <div class="quantity-controls">
+                                            <button class="qty-btn" onclick="updateQuantity('${item.id}', ${item.quantity - 1})">-</button>
+                                            <span style="min-width: 30px; text-align: center;">${item.quantity}</span>
+                                            <button class="qty-btn" onclick="updateQuantity('${item.id}', ${item.quantity + 1})">+</button>
+                                        </div>
+                                        <div class="item-price">₹${(item.price * item.quantity).toFixed(0)}</div>
+                                        <button class="remove-btn" onclick="removeFromCart('${item.id}')">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="cart-summary">
+                        <h3 style="margin-bottom: 24px;">Order Summary</h3>
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span>₹${subtotal.toFixed(0)}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping:</span>
+                            <span>${shipping === 0 ? 'Free' : '₹' + shipping.toFixed(0)}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Tax (estimated 18%):</span>
+                            <span>₹${tax.toFixed(0)}</span>
+                        </div>
+                        <div class="summary-row summary-total">
+                            <span>Total:</span>
+                            <span>₹${total.toFixed(0)}</span>
+                        </div>
+                        <a href="checkout.html" class="btn btn-hero" style="width: 100%; margin-top: 24px; text-align: center; display: block;">
+                            Proceed to Checkout
+                        </a>
+                        <a href="shop.html" class="btn btn-ghost" style="width: 100%; margin-top: 16px; text-align: center; display: block;">
+                            Continue Shopping
+                        </a>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function updateQuantity(itemId, newQuantity) {
+            if (newQuantity <= 0) {
+                removeFromCart(itemId);
+            } else {
+                let cart = [];
+            try { const saved = JSON.parse(localStorage.getItem('ironSoleCart') || '[]'); cart = Array.isArray(saved) ? saved : []; } catch { cart = []; }
+                const item = cart.find(item => item.id === itemId);
+                if (item) {
+                    if (newQuantity > 20) { alert('Maximum 20 units per size and colour.'); return; }
+                    item.quantity = newQuantity;
+                    localStorage.setItem('ironSoleCart', JSON.stringify(cart));
+                    displayCart();
+                    updateCartCount();
+                }
+            }
+        }
+        
+        function removeFromCart(itemId) {
+            let cart = [];
+            try { const saved = JSON.parse(localStorage.getItem('ironSoleCart') || '[]'); cart = Array.isArray(saved) ? saved : []; } catch { cart = []; }
+            cart = cart.filter(item => item.id !== itemId);
+            localStorage.setItem('ironSoleCart', JSON.stringify(cart));
+            displayCart();
+            updateCartCount();
+        }
+        
+        function updateCartCount() {
+            let cart = [];
+            try { const saved = JSON.parse(localStorage.getItem('ironSoleCart') || '[]'); cart = Array.isArray(saved) ? saved : []; } catch { cart = []; }
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCount = document.querySelector('.cart-count');
+            if (cartCount) {
+                cartCount.textContent = totalItems;
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            displayCart();
+            updateCartCount();
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="/js/sheo-experience.js" defer></script>
+</body>
+</html>

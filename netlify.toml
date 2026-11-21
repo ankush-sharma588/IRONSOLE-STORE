@@ -1,0 +1,10 @@
+[build]
+  publish = "public"
+
+# Replace YOUR_RENDER_SERVICE with the exact Render service hostname after deploying backend/.
+# Browser requests remain same-origin while Netlify proxies the API to Render.
+[[redirects]]
+  from = "/api/*"
+  to = "https://YOUR_RENDER_SERVICE.onrender.com/api/:splat"
+  status = 200
+  force = true

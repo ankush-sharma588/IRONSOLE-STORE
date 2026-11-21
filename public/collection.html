@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collection - IronSole</title>
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/buttons.css">
+    <link rel="stylesheet" href="/css/navigation.css">
+    <link rel="stylesheet" href="/css/sections.css">
+    <link rel="stylesheet" href="/css/products.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="/css/sheo-experience.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .collection-hero {
+            padding: 120px 0 80px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            text-align: center;
+            color: white;
+        }
+        .filter-section {
+            padding: 40px 0;
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+        }
+        .filter-controls {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .filter-group {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid var(--border);
+            background: var(--background);
+            color: var(--foreground);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .filter-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .filter-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+        .collection-grid {
+            padding: 60px 0;
+        }
+        .filter-results {
+            background: var(--card);
+            padding: 16px 24px;
+            border-radius: 8px;
+            margin-bottom: 32px;
+            border-left: 4px solid var(--accent);
+        }
+        .filter-results h3 {
+            margin: 0;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+        .filter-section {
+            padding: 40px 0;
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+        }
+        .filter-controls {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .filter-group {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid var(--border);
+            background: var(--background);
+            color: var(--foreground);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .filter-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .filter-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+        .product-card .product-image img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            object-position: center;
+        }
+        .product-card {
+            position: relative;
+        }
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+        .product-description {
+            color: var(--muted-foreground);
+            font-size: 14px;
+            margin: 12px 0;
+            line-height: 1.4;
+        }
+        .product-details {
+            margin: 16px 0;
+            padding: 12px;
+            background: var(--background);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        .product-sizes, .product-colors {
+            margin: 8px 0;
+            font-size: 13px;
+        }
+        .product-sizes strong, .product-colors strong {
+            color: var(--accent);
+            font-weight: 600;
+        }
+        .add-to-cart-btn {
+            width: 100%;
+            margin-top: 16px;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .product-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: var(--card);
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-color: var(--accent);
+        }
+        .product-info {
+            padding: 20px;
+        }
+        .product-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 8px 0;
+            color: var(--foreground);
+        }
+        .product-price {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--accent);
+            margin: 8px 0;
+        }
+        .product-category {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--muted-foreground);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .products-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .table-header {
+            display: grid;
+            grid-template-columns: 80px 1fr 100px 80px 2fr 120px 150px 120px;
+            gap: 16px;
+            padding: 16px;
+            background: var(--accent);
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .table-row {
+            display: grid;
+            grid-template-columns: 80px 1fr 100px 80px 2fr 120px 150px 120px;
+            gap: 16px;
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+            align-items: center;
+        }
+        .table-row:hover {
+            background: var(--background);
+        }
+        .col-image img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .col-name {
+            font-weight: 600;
+            color: var(--foreground);
+        }
+        .col-category {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 600;
+        }
+        .col-price {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 16px;
+        }
+        .col-description {
+            font-size: 13px;
+            color: var(--muted-foreground);
+            line-height: 1.4;
+        }
+        .col-sizes, .col-colors {
+            font-size: 12px;
+            color: var(--foreground);
+        }
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 12px;
+        }
+        .size-select, .color-select {
+            padding: 6px 8px;
+            margin: 2px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: var(--background);
+            color: var(--foreground);
+            font-size: 12px;
+            width: 80px;
+        }
+        .col-action {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <img src="/images/background/logo.png" alt="IronSole" class="logo-img">
+                    <span class="logo-text">IronSole</span>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="shop.html" class="nav-link">Shop</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </div>
+                
+                <div class="nav-actions">
+                    <button class="icon-btn cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Collection Hero -->
+    <section class="collection-hero">
+        <div class="container">
+            <h1>COMPLETE <span class="metallic-text">COLLECTION</span></h1>
+            <p>Discover our full range of performance footwear engineered for every athlete</p>
+        </div>
+    </section>
+
+
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <label>Category:</label>
+                    <button class="filter-btn active" data-category="all">All Categories</button>
+                    <button class="filter-btn" data-category="Running">Running</button>
+                    <button class="filter-btn" data-category="Training">Training</button>
+                    <button class="filter-btn" data-category="Lifestyle">Lifestyle</button>
+                </div>
+                <div class="filter-group">
+                    <label>Price:</label>
+                    <button class="filter-btn active" data-price="all">All Prices</button>
+                    <button class="filter-btn" data-price="under-150">Under $150</button>
+                    <button class="filter-btn" data-price="150-200">$150-$200</button>
+                    <button class="filter-btn" data-price="over-200">Over $200</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="collection-grid">
+        <div class="container">
+            <div id="filter-results" class="filter-results">
+                <!-- Filter results will be shown here -->
+            </div>
+            <div class="products-grid" id="collection-products">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <img src="/images/background/logo.png" alt="IronSole" class="footer-logo">
+                        <span class="footer-brand-text">IronSole</span>
+                    </div>
+                    <p class="footer-description">
+                        Engineered for Endurance. Step Into Strength with premium athletic footwear.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="shop.html">Shop All</a>
+                        <a href="about.html">About Us</a>
+                        <a href="contact.html">Contact</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 IronSole. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/products.js"></script>
+    <script src="/js/navigation.js"></script>
+    <script src="/js/cart.js"></script>
+    <script src="/js/modal.js"></script>
+    <script>
+        let allProducts = [];
+        let currentCategoryFilter = 'all';
+        let currentPriceFilter = 'all';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProducts();
+            setupFilters();
+
+            updateCartCount();
+        });
+
+        function loadProducts() {
+            allProducts = products;
+            displayProducts();
+            showFilterResults('All Prices', allProducts.length);
+        }
+
+        function setupFilters() {
+            document.querySelectorAll('[data-category]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('[data-category]').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentCategoryFilter = this.dataset.category;
+                    applyFilters();
+                });
+            });
+            
+            document.querySelectorAll('[data-price]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('[data-price]').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentPriceFilter = this.dataset.price;
+                    applyFilters();
+                });
+            });
+        }
+        
+        function applyFilters() {
+            let filtered = [...products];
+            
+            // Apply category filter
+            if (currentCategoryFilter !== 'all') {
+                filtered = filtered.filter(p => p.category === currentCategoryFilter);
+            }
+            
+            // Apply price filter
+            if (currentPriceFilter === 'under-150') {
+                filtered = filtered.filter(p => p.price < 150);
+            } else if (currentPriceFilter === '150-200') {
+                filtered = filtered.filter(p => p.price >= 150 && p.price <= 200);
+            } else if (currentPriceFilter === 'over-200') {
+                filtered = filtered.filter(p => p.price > 200);
+            }
+            
+            allProducts = filtered;
+            displayProducts();
+            
+            const categoryText = currentCategoryFilter === 'all' ? 'All Categories' : currentCategoryFilter;
+            const priceText = currentPriceFilter === 'all' ? 'All Prices' : 
+                             currentPriceFilter === 'under-150' ? 'Under $150' :
+                             currentPriceFilter === '150-200' ? '$150-$200' : 'Over $200';
+            
+            showFilterResults(`${categoryText} • ${priceText}`, filtered.length);
+        }
+
+        function showFilterResults(priceRange, count) {
+            const resultsDiv = document.getElementById('filter-results');
+            resultsDiv.innerHTML = `<h3>Showing ${count} shoes in ${priceRange} range</h3>`;
+        }
+
+        function displayProducts() {
+            const grid = document.getElementById('collection-products');
+            grid.innerHTML = `
+                <div class="products-table">
+                    <div class="table-header">
+                        <div class="col-image">Image</div>
+                        <div class="col-name">Name</div>
+                        <div class="col-category">Category</div>
+                        <div class="col-price">Price</div>
+                        <div class="col-description">Description</div>
+                        <div class="col-sizes">Sizes</div>
+                        <div class="col-colors">Colors</div>
+                        <div class="col-action">Action</div>
+                    </div>
+                    ${allProducts.map(product => `
+                        <div class="table-row">
+                            <div class="col-image">
+                                <img src="${product.image}" alt="${product.name}">
+                            </div>
+                            <div class="col-name">${product.name}</div>
+                            <div class="col-category">${product.category}</div>
+                            <div class="col-price">₹${product.price}</div>
+                            <div class="col-description">${product.description}</div>
+                            <div class="col-sizes">${product.sizes.join(', ')}</div>
+                            <div class="col-colors">${product.colors.join(', ')}</div>
+                            <div class="col-action">
+                                <select class="size-select" id="size-${product.id}">
+                                    <option value="">Size</option>
+                                    ${product.sizes.map(size => `<option value="${size}">${size}</option>`).join('')}
+                                </select>
+                                <select class="color-select" id="color-${product.id}">
+                                    <option value="">Color</option>
+                                    ${product.colors.map(color => `<option value="${color}">${color}</option>`).join('')}
+                                </select>
+                                <button class="btn btn-hero btn-sm" onclick="addToCart('${product.id}')">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('ironSoleCart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCount = document.querySelector('.cart-count');
+            if (cartCount) {
+                cartCount.textContent = totalItems;
+            }
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const selectedSize = document.getElementById(`size-${productId}`).value;
+            const selectedColor = document.getElementById(`color-${productId}`).value;
+
+            if (!selectedSize || !selectedColor) {
+                alert('Please select both size and color');
+                return;
+            }
+
+            let cart = JSON.parse(localStorage.getItem('ironSoleCart')) || [];
+            const existingItem = cart.find(item => item.id === productId && item.size === selectedSize && item.color === selectedColor);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    size: selectedSize,
+                    color: selectedColor,
+                    quantity: 1
+                });
+            }
+
+            localStorage.setItem('ironSoleCart', JSON.stringify(cart));
+            updateCartCount();
+            
+            const btn = event.target;
+            const originalText = btn.textContent;
+            btn.textContent = 'Added!';
+            btn.style.background = '#22c55e';
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.background = '';
+            }, 1500);
+        }
+
+
+
+
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="/js/sheo-experience.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - IronSole</title>
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/buttons.css">
+    <link rel="stylesheet" href="/css/navigation.css">
+    <link rel="stylesheet" href="/css/sections.css">
+    <link rel="stylesheet" href="/css/products.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/modal.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="/css/sheo-experience.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <img src="/images/background/logo.png" alt="IronSole" class="logo-img">
+                    <span class="logo-text">IronSole</span>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="shop.html" class="nav-link active">Shop</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                    <a href="cart.html" class="nav-link">Cart</a>
+                </div>
+                <div class="nav-actions">
+                    <button class="icon-btn search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="icon-btn cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="products" style="padding-top: 120px;">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-title">
+                    <h2>SHOP <span class="metallic-text">COLLECTION</span></h2>
+                    <p>Premium athletic footwear for every sport</p>
+                </div>
+            </div>
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div class="modal-body">
+                <div class="product-image">
+                    <img id="modal-product-image" src="" alt="">
+                </div>
+                <div class="product-details">
+                    <h2 id="modal-product-name"></h2>
+                    <p id="modal-product-category"></p>
+                    <p id="modal-product-price"></p>
+                    <p id="modal-product-description"></p>
+                    <div class="product-options">
+                        <div class="size-selector">
+                            <label>Size:</label>
+                            <select id="size-select"></select>
+                        </div>
+                        <div class="color-selector">
+                            <label>Color:</label>
+                            <select id="color-select"></select>
+                        </div>
+                    </div>
+                    <button class="btn btn-hero add-to-cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/products.js"></script>
+    <script src="/js/favorites.js"></script>
+    <script src="/js/navigation.js"></script>
+    <script src="/js/cart.js"></script>
+    <script src="/js/modal.js"></script>
+    <script src="/js/utils.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            displayProducts(products);
+            updateCartCount();
+            initializeModal();
+            initializeNavigation();
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="/js/sheo-experience.js" defer></script>
+</body>
+
+</html>

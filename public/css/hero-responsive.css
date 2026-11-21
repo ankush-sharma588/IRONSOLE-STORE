@@ -1,0 +1,43 @@
+/* Hero Section Responsive Styles */
+.hero-content {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 60px !important;
+    align-items: center !important;
+}
+
+.hero-man-image:hover {
+    transform: perspective(1000px) rotateY(-5deg) scale(1.05) !important;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .hero-content {
+        grid-template-columns: 1fr !important;
+        gap: 40px !important;
+        text-align: center !important;
+    }
+    
+    .hero-image-container {
+        order: -1;
+    }
+    
+    .hero-man-image {
+        max-width: 300px !important;
+        transform: none !important;
+    }
+    
+    .hero-man-image:hover {
+        transform: scale(1.05) !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content {
+        gap: 30px !important;
+    }
+    
+    .hero-man-image {
+        max-width: 250px !important;
+    }
+}

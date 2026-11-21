@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - IronSole</title>
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/buttons.css">
+    <link rel="stylesheet" href="/css/navigation.css">
+    <link rel="stylesheet" href="/css/sections.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="/css/sheo-experience.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .checkout-section {
+            padding: 120px 0 80px;
+            min-height: 80vh;
+        }
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 60px;
+        }
+        .checkout-form {
+            background: var(--card);
+            padding: 40px;
+            border-radius: 16px;
+        }
+        .form-section {
+            margin-bottom: 40px;
+        }
+        .form-section h3 {
+            margin-bottom: 24px;
+            color: var(--accent);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            background: var(--background);
+            color: var(--foreground);
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        .form-select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            background: var(--background);
+            color: var(--foreground);
+            font-size: 16px;
+        }
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .payment-method {
+            padding: 16px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .payment-method.active {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: white;
+        }
+        .order-summary {
+            background: var(--card);
+            padding: 40px;
+            border-radius: 16px;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        .summary-item {
+            display: flex;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .item-image {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .item-details {
+            flex: 1;
+        }
+        .item-name {
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+        .item-options {
+            font-size: 14px;
+            color: var(--muted-foreground);
+        }
+        .item-price {
+            font-weight: bold;
+            color: var(--accent);
+        }
+        .summary-totals {
+            padding-top: 24px;
+        }
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .total-row.final {
+            font-size: 20px;
+            font-weight: bold;
+            border-top: 1px solid var(--border);
+            padding-top: 16px;
+        }
+        .security-badges {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+        .security-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--muted-foreground);
+        }
+
+        @media (max-width: 768px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <img src="/images/background/logo.png" alt="IronSole" class="logo-img">
+                    <span class="logo-text">IronSole</span>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="shop.html" class="nav-link">Shop</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </div>
+                
+                <div class="nav-actions">
+                    <button class="icon-btn cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checkout Section -->
+    <section class="checkout-section">
+        <div class="container">
+            <h1 style="margin-bottom: 48px;">Secure <span class="metallic-text">Checkout</span></h1>
+            
+            <div class="checkout-container">
+                <!-- Checkout Form -->
+                <div class="checkout-form">
+                    <form id="checkout-form">
+                        <!-- Shipping Information -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-shipping-fast"></i> Shipping Information</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">First Name *</label>
+                                    <input type="text" id="firstName" class="form-input" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Last Name *</label>
+                                    <input type="text" id="lastName" class="form-input" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" class="form-input" autocomplete="email" required>
+                                <div id="email-otp-panel" style="margin-top:10px;padding:14px;border:1px solid #dedede;border-radius:10px;background:#fafafa">
+                                    <p id="email-otp-status" style="margin:0 0 10px;font-size:13px;color:#555">Verify your email with a one-time code before payment. Gmail and other email addresses are supported.</p>
+                                    <button type="button" class="btn btn-secondary" id="send-email-otp" style="padding:10px 14px">Send email OTP</button>
+                                    <div id="email-otp-entry" hidden style="margin-top:12px">
+                                        <label for="email-otp" style="display:block;margin-bottom:6px">Six-digit code</label>
+                                        <div style="display:flex;gap:8px;flex-wrap:wrap">
+                                            <input type="text" id="email-otp" class="form-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="123456" style="max-width:170px">
+                                            <button type="button" class="btn btn-hero" id="verify-email-otp" style="padding:10px 14px">Verify email</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="address">Street Address *</label>
+                                <input type="text" id="address" class="form-input" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="city">City *</label>
+                                    <input type="text" id="city" class="form-input" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="state">State *</label>
+                                    <select id="state" class="form-select" required>
+                                        <option value="">Select State</option>
+                                        <option value="CA">California</option>
+                                        <option value="NY">New York</option>
+                                        <option value="TX">Texas</option>
+                                        <option value="FL">Florida</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="zipCode">ZIP Code *</label>
+                                    <input type="text" id="zipCode" class="form-input" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="country">Country *</label>
+                                    <select id="country" class="form-select" required onchange="updateStates()">
+                                        <option value="IN" selected>India</option>
+                                        <option value="US">United States</option>
+                                        <option value="CA">Canada</option>
+                                        <option value="UK">United Kingdom</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <!-- Choose how the order will be paid -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-wallet"></i> Payment Method</h3>
+                            <label style="display:flex;align-items:flex-start;gap:12px;padding:14px;border:1px solid #d9d9d9;border-radius:10px;margin-bottom:10px;cursor:pointer">
+                                <input type="radio" name="paymentMethod" value="RAZORPAY" checked style="margin-top:4px">
+                                <span><strong>Pay online</strong><br><small>Pay the full order total securely using the payment methods enabled by the store.</small></span>
+                            </label>
+                            <label style="display:flex;align-items:flex-start;gap:12px;padding:14px;border:1px solid #d9d9d9;border-radius:10px;cursor:pointer">
+                                <input type="radio" name="paymentMethod" value="COD" style="margin-top:4px">
+                                <span><strong>Cash on Delivery</strong><br><small>Pay the shipping fee online before dispatch when a shipping fee applies. Pay the remaining product and tax balance to the delivery agent.</small></span>
+                            </label>
+                            <p style="font-size:12px;color:#777;margin:10px 0 0">When shipping is free, there is no online shipping charge; the full COD balance is due at delivery.</p>
+                        </div>
+
+                        <!-- Order Notes -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-sticky-note"></i> Order Notes (Optional)</h3>
+                            <div class="form-group">
+                                <textarea class="form-input" rows="4" placeholder="Special delivery instructions or notes..."></textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-hero" style="width: 100%; padding: 16px;">
+                            <i class="fas fa-arrow-right"></i>
+                            Proceed to Payment
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="order-summary">
+                    <h3 style="margin-bottom: 24px;">Order Summary</h3>
+                    
+                    <div id="checkout-items">
+                        <!-- Items will be loaded here -->
+                    </div>
+
+                    <div class="summary-totals">
+                        <div class="total-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">₹0</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Shipping:</span>
+                            <span id="shipping">₹0</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Tax:</span>
+                            <span id="tax">₹0</span>
+                        </div>
+                        <div class="total-row final">
+                            <span>Total:</span>
+                            <span id="total">₹0</span>
+                        </div>
+                    </div>
+
+                    <div class="security-badges">
+                        <div class="security-badge">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>SSL Secured</span>
+                        </div>
+                        <div class="security-badge">
+                            <i class="fas fa-lock"></i>
+                            <span>256-bit Encryption</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <img src="/images/background/logo.png" alt="IronSole" class="footer-logo">
+                        <span class="footer-brand-text">IronSole</span>
+                    </div>
+                    <p class="footer-description">
+                        Engineered for Endurance. Step Into Strength with premium athletic footwear.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="shop.html">Shop All</a>
+                        <a href="about.html">About Us</a>
+                        <a href="contact.html">Contact</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 IronSole. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/api-config.js"></script>
+    <script src="/js/navigation.js"></script>
+    <script src="/js/cart.js"></script>
+    <script>
+        let sheoVerifiedCheckoutEmail = '';
+        let sheoOtpCooldown = null;
+
+        document.addEventListener('DOMContentLoaded', async function() {
+            loadCheckoutItems();
+            updateStates();
+            updateCartCount();
+            const savedOrder = (() => { try { return JSON.parse(localStorage.getItem('ironSoleOrderData') || 'null'); } catch { return null; } })();
+            const customerEmail = localStorage.getItem('sheoCustomerEmail') || savedOrder?.email || '';
+            if (customerEmail) document.getElementById('email').value = customerEmail;
+            const token = localStorage.getItem('sheoCustomerToken') || '';
+            if (token && customerEmail) {
+                try {
+                    const response = await fetch(window.sheoApiUrl('/auth/me'), { headers: { Authorization: `Bearer ${token}` } });
+                    const result = await response.json();
+                    if (response.ok && result.role === 'customer' && result.email.toLowerCase() === customerEmail.toLowerCase()) {
+                        sheoVerifiedCheckoutEmail = customerEmail.toLowerCase();
+                        setEmailOtpStatus('Email verified. You can continue to payment.', true);
+                    }
+                } catch { /* The user can request a fresh OTP below. */ }
+            }
+        });
+
+        function setEmailOtpStatus(message, verified = false) {
+            const status = document.getElementById('email-otp-status');
+            if (status) {
+                status.textContent = message;
+                status.style.color = verified ? '#167647' : '#555';
+            }
+        }
+
+        async function sendEmailOtp() {
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                setEmailOtpStatus('Enter a valid email address first.');
+                document.getElementById('email').focus();
+                return false;
+            }
+            const button = document.getElementById('send-email-otp');
+            button.disabled = true;
+            button.textContent = 'Sending…';
+            try {
+                const response = await fetch(window.sheoApiUrl('/auth/send-otp'), {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok || !result.success) throw new Error(result.message || 'Could not send email code');
+                document.getElementById('email-otp-entry').hidden = false;
+                document.getElementById('email-otp').focus();
+                setEmailOtpStatus('Code sent. Check your inbox and spam folder. It expires in 10 minutes.');
+                button.textContent = 'Resend in 60s';
+                let remaining = 60;
+                clearInterval(sheoOtpCooldown);
+                sheoOtpCooldown = setInterval(() => {
+                    remaining -= 1;
+                    if (remaining <= 0) {
+                        clearInterval(sheoOtpCooldown);
+                        button.disabled = false;
+                        button.textContent = 'Resend email OTP';
+                    } else button.textContent = `Resend in ${remaining}s`;
+                }, 1000);
+                return true;
+            } catch (error) {
+                setEmailOtpStatus(error.message);
+                button.disabled = false;
+                button.textContent = 'Send email OTP';
+                return false;
+            }
+        }
+
+        async function verifyCheckoutEmailOtp() {
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const otp = document.getElementById('email-otp').value.trim();
+            const button = document.getElementById('verify-email-otp');
+            button.disabled = true;
+            button.textContent = 'Verifying…';
+            try {
+                const response = await fetch(window.sheoApiUrl('/auth/verify-otp'), {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, otp })
+                });
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok || !result.success) throw new Error(result.message || 'Email verification failed');
+                if (result.role !== 'customer') throw new Error('Use your customer email address for checkout.');
+                localStorage.setItem('sheoCustomerToken', result.token);
+                localStorage.setItem('sheoCustomerEmail', result.email);
+                sheoVerifiedCheckoutEmail = result.email.toLowerCase();
+                setEmailOtpStatus('Email verified successfully. You can continue to payment.', true);
+                document.getElementById('email-otp-entry').hidden = true;
+                document.getElementById('email-otp').value = '';
+            } catch (error) {
+                setEmailOtpStatus(error.message);
+            } finally {
+                button.disabled = false;
+                button.textContent = 'Verify email';
+            }
+        }
+
+        document.getElementById('send-email-otp').addEventListener('click', sendEmailOtp);
+        document.getElementById('verify-email-otp').addEventListener('click', verifyCheckoutEmailOtp);
+        document.getElementById('email').addEventListener('input', function() {
+            const changed = this.value.trim().toLowerCase() !== sheoVerifiedCheckoutEmail;
+            if (changed && sheoVerifiedCheckoutEmail) {
+                sheoVerifiedCheckoutEmail = '';
+                setEmailOtpStatus('Email changed. Verify this address again before checkout.');
+            }
+        });
+
+        function loadCheckoutItems() {
+            let cart = [];
+            try { const saved = JSON.parse(localStorage.getItem('ironSoleCart') || '[]'); cart = Array.isArray(saved) ? saved : []; } catch { cart = []; }
+            const itemsContainer = document.getElementById('checkout-items');
+            
+            if (cart.length === 0) {
+                window.location.href = 'cart.html';
+                return;
+            }
+
+            itemsContainer.innerHTML = cart.map(item => `
+                <div class="summary-item">
+                    <img src="${item.image}" alt="${item.name}" class="item-image">
+                    <div class="item-details">
+                        <div class="item-name">${item.name}</div>
+                        <div class="item-options">Size: ${item.size} | Color: ${item.color} | Qty: ${item.quantity}</div>
+                    </div>
+                    <div class="item-price">₹${(item.price * item.quantity).toFixed(0)}</div>
+                </div>
+            `).join('');
+
+            calculateTotals(cart);
+        }
+
+        function calculateTotals(cart) {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = subtotal > 2000 ? 0 : 99;
+            const tax = Math.round(subtotal * 0.18); // GST estimate; server recalculates all totals
+            const total = subtotal + shipping + tax;
+
+            document.getElementById('subtotal').textContent = `₹${subtotal.toFixed(0)}`;
+            document.getElementById('shipping').textContent = shipping === 0 ? 'Free' : `₹${shipping.toFixed(0)}`;
+            document.getElementById('tax').textContent = `₹${tax.toFixed(0)}`;
+            document.getElementById('total').textContent = `₹${total.toFixed(0)}`;
+        }
+
+
+
+        document.getElementById('checkout-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const form = e.currentTarget;
+            if (!form.reportValidity()) return;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            if (email !== sheoVerifiedCheckoutEmail || !localStorage.getItem('sheoCustomerToken')) {
+                const sent = await sendEmailOtp();
+                if (sent) setEmailOtpStatus('Verify the code sent to your email, then press Proceed to Payment again.');
+                return;
+            }
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Preparing secure checkout…';
+            submitBtn.disabled = true;
+            saveOrderData();
+            window.location.href = 'payment.html';
+        });
+
+        function saveOrderData() {
+            try {
+                // Save user data for payment page
+                const orderData = {
+                    firstName: document.getElementById('firstName').value,
+                    lastName: document.getElementById('lastName').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    address: document.getElementById('address').value,
+                    city: document.getElementById('city').value,
+                    state: document.getElementById('state').value,
+                    zipCode: document.getElementById('zipCode').value,
+                    country: document.getElementById('country').value,
+                    orderNotes: document.querySelector('textarea').value || '',
+                    paymentMethod: document.querySelector('input[name=\"paymentMethod\"]:checked')?.value || 'RAZORPAY',
+                    createdAt: new Date().toISOString()
+                };
+                
+                localStorage.setItem('ironSoleOrderData', JSON.stringify(orderData));
+                localStorage.setItem('ironSolePaymentMethod', orderData.paymentMethod);
+                console.log('Order data saved for payment');
+            } catch (error) {
+                console.error('Error saving order data:', error);
+            }
+        }
+
+
+
+        function updateCartCount() {
+            let cart = [];
+            try { const saved = JSON.parse(localStorage.getItem('ironSoleCart') || '[]'); cart = Array.isArray(saved) ? saved : []; } catch { cart = []; }
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCount = document.querySelector('.cart-count');
+            if (cartCount) {
+                cartCount.textContent = totalItems;
+            }
+        }
+
+        function updateStates() {
+            const country = document.getElementById('country').value;
+            const stateSelect = document.getElementById('state');
+            
+            const states = {
+                'US': [
+                    {value: 'CA', text: 'California'},
+                    {value: 'NY', text: 'New York'},
+                    {value: 'TX', text: 'Texas'},
+                    {value: 'FL', text: 'Florida'}
+                ],
+                'IN': [
+                    {value: 'AP', text: 'Andhra Pradesh'},
+                    {value: 'AR', text: 'Arunachal Pradesh'},
+                    {value: 'AS', text: 'Assam'},
+                    {value: 'BR', text: 'Bihar'},
+                    {value: 'CT', text: 'Chhattisgarh'},
+                    {value: 'GA', text: 'Goa'},
+                    {value: 'GJ', text: 'Gujarat'},
+                    {value: 'HR', text: 'Haryana'},
+                    {value: 'HP', text: 'Himachal Pradesh'},
+                    {value: 'JH', text: 'Jharkhand'},
+                    {value: 'KA', text: 'Karnataka'},
+                    {value: 'KL', text: 'Kerala'},
+                    {value: 'MP', text: 'Madhya Pradesh'},
+                    {value: 'MH', text: 'Maharashtra'},
+                    {value: 'MN', text: 'Manipur'},
+                    {value: 'ML', text: 'Meghalaya'},
+                    {value: 'MZ', text: 'Mizoram'},
+                    {value: 'NL', text: 'Nagaland'},
+                    {value: 'OR', text: 'Odisha'},
+                    {value: 'PB', text: 'Punjab'},
+                    {value: 'RJ', text: 'Rajasthan'},
+                    {value: 'SK', text: 'Sikkim'},
+                    {value: 'TN', text: 'Tamil Nadu'},
+                    {value: 'TG', text: 'Telangana'},
+                    {value: 'TR', text: 'Tripura'},
+                    {value: 'UP', text: 'Uttar Pradesh'},
+                    {value: 'UT', text: 'Uttarakhand'},
+                    {value: 'WB', text: 'West Bengal'},
+                    {value: 'DL', text: 'Delhi'},
+                    {value: 'JK', text: 'Jammu and Kashmir'},
+                    {value: 'LA', text: 'Ladakh'}
+                ],
+                'CA': [
+                    {value: 'ON', text: 'Ontario'},
+                    {value: 'QC', text: 'Quebec'},
+                    {value: 'BC', text: 'British Columbia'}
+                ],
+                'UK': [
+                    {value: 'ENG', text: 'England'},
+                    {value: 'SCT', text: 'Scotland'},
+                    {value: 'WLS', text: 'Wales'}
+                ]
+            };
+            
+            stateSelect.innerHTML = '<option value="">Select State</option>';
+            
+            if (states[country]) {
+                states[country].forEach(state => {
+                    const option = document.createElement('option');
+                    option.value = state.value;
+                    option.textContent = state.text;
+                    stateSelect.appendChild(option);
+                });
+            }
+        }
+
+
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="/js/sheo-experience.js" defer></script>
+</body>
+</html>

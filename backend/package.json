@@ -1,0 +1,25 @@
+{
+  "name": "sheo-store-api",
+  "version": "2.2.0",
+  "private": true,
+  "description": "IronSole storefront API with Brevo email OTP, Razorpay payments, admin inventory and delivery verification",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check routes/auth.js && node --check routes/account.js && node --check routes/orders.js && node --check routes/inventory.js && node --check routes/payment.js && node --check routes/webhooks.js && node --check routes/delivery.js && node --check middleware/requireAdmin.js && node --check models/Order.js && node --check models/OtpChallenge.js && node --check models/GatewayEvent.js && node --check utils/inventoryReservations.js && node --check utils/refunds.js && node --check utils/brevoEmail.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "mongoose": "^8.9.5",
+    "qrcode": "^1.5.4",
+    "razorpay": "^2.9.8"
+  }
+}

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - IronSole</title>
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/buttons.css">
+    <link rel="stylesheet" href="/css/navigation.css">
+    <link rel="stylesheet" href="/css/sections.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="/css/sheo-experience.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .about-hero {
+            padding: 120px 0 80px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            text-align: center;
+            color: white;
+        }
+        .about-content {
+            padding: 80px 0;
+        }
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+        .content-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 24px;
+        }
+        .content-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--muted-foreground);
+            margin-bottom: 16px;
+        }
+        .content-image {
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .content-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        .stats-section {
+            background: var(--card);
+            padding: 80px 0;
+            text-align: center;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        .stat-item {
+            padding: 30px;
+        }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--muted-foreground);
+        }
+        .team-section {
+            padding: 80px 0;
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        .team-card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .team-card:hover {
+            transform: translateY(-10px);
+        }
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--accent);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <img src="/images/background/logo.png" alt="IronSole" class="logo-img">
+                    <span class="logo-text">IronSole</span>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="shop.html" class="nav-link">Shop</a>
+                    <a href="about.html" class="nav-link active">About</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </div>
+                <div class="nav-actions">
+                    <button class="icon-btn cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Hero -->
+    <section class="about-hero">
+        <div class="container">
+            <h1>ABOUT <span class="metallic-text">IronSole</span></h1>
+            <p>Engineered for Endurance. Built for Champions. Designed for You.</p>
+        </div>
+    </section>
+
+    <!-- About Content -->
+    <section class="about-content">
+        <div class="container">
+            <div class="content-grid">
+                <div class="content-text">
+                    <h2>Our <span class="metallic-text">Mission</span></h2>
+                    <p>At IronSole, we believe that every step matters. Our mission is to create premium athletic footwear that doesn't just meet expectations—it exceeds them.</p>
+                    <p>We combine cutting-edge technology with superior craftsmanship to deliver shoes that enhance performance, provide unmatched comfort, and withstand the test of time.</p>
+                    <p>From professional athletes to weekend warriors, IronSole empowers everyone to push their limits and achieve their goals.</p>
+                </div>
+                <div class="content-image">
+                    <img src="/images/assets/product-1.jpg" alt="Our Mission">
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="content-image">
+                    <img src="/images/assets/product-5.jpg" alt="Our Innovation">
+                </div>
+                <div class="content-text">
+                    <h2>Innovation <span class="metallic-text">First</span></h2>
+                    <p>Innovation is at the heart of everything we do. Our research and development team works tirelessly to incorporate the latest advancements in materials science and biomechanics.</p>
+                    <p>Every IronSole shoe features our proprietary IronCore™ technology, providing superior energy return, enhanced stability, and optimal breathability.</p>
+                    <p>We don't just follow trends—we set them, constantly pushing the boundaries of what athletic footwear can achieve.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <h2>IronSole by the <span class="metallic-text">Numbers</span></h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">500K+</div>
+                    <div class="stat-label">Athletes Worldwide</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15</div>
+                    <div class="stat-label">Sports Categories</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Countries</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Customer Satisfaction</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="container">
+            <h2 style="text-align: center;">Meet Our <span class="metallic-text">Team</span></h2>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Marcus Steel</h3>
+                    <p style="color: var(--accent); margin-bottom: 15px;">Founder & CEO</p>
+                    <p>Former Olympic athlete with 15+ years of experience in sports performance and footwear innovation.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>Dr. Sarah Chen</h3>
+                    <p style="color: var(--accent); margin-bottom: 15px;">Chief Technology Officer</p>
+                    <p>Biomechanical engineer specializing in advanced materials and performance optimization technologies.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Alex Rivera</h3>
+                    <p style="color: var(--accent); margin-bottom: 15px;">Head of Design</p>
+                    <p>Award-winning designer with expertise in creating functional and aesthetically superior athletic footwear.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <img src="/images/background/logo.png" alt="IronSole" class="footer-logo">
+                        <span class="footer-brand-text">IronSole</span>
+                    </div>
+                    <p class="footer-description">
+                        Engineered for Endurance. Step Into Strength with premium athletic footwear.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="shop.html">Shop All</a>
+                        <a href="about.html">About Us</a>
+                        <a href="contact.html">Contact</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 IronSole. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/navigation.js"></script>
+    <script src="/js/cart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="/js/sheo-experience.js" defer></script>
+</body>
+</html>

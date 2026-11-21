@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>IronSole | My Account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f5f5f2;color:#1d2228;font:15px Inter,Arial,sans-serif}.top{height:68px;background:#fff;border-bottom:1px solid #e5e6e2;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1080px)/2))}.brand{font-weight:800;letter-spacing:.18em}.top a{color:#343b42;text-decoration:none}.wrap{max-width:1080px;margin:48px auto;padding:0 20px}.card{background:#fff;border:1px solid #e5e6e2;border-radius:18px;padding:28px;box-shadow:0 12px 35px #151a1f0c}.login{max-width:480px;margin:5vh auto}.muted{color:#727a82;line-height:1.65}.field{display:grid;gap:8px;margin:18px 0}.field label{font-size:13px;font-weight:650}.field input{width:100%;padding:13px;border:1px solid #d9ddd9;border-radius:10px;font:inherit}.btn{border:0;border-radius:10px;padding:13px 17px;font:inherit;font-weight:700;cursor:pointer;background:#b96735;color:#fff}.btn.secondary{background:#ecefeb;color:#273039}.btn:disabled{opacity:.55;cursor:not-allowed}.wide{width:100%}.status{min-height:24px;font-size:13px;color:#6c747c}.hidden{display:none!important}.orders{display:grid;gap:13px;margin-top:18px}.order{border:1px solid #e7e9e5;border-radius:13px;padding:17px;display:grid;grid-template-columns:1fr auto;gap:12px}.pill{display:inline-block;border-radius:99px;padding:5px 9px;background:#edf1ed;font-size:11px;font-weight:750}.pill.good{background:#e2f5e9;color:#17683a}.pill.warn{background:#fff2d8;color:#76500d}.line{color:#68717a;font-size:13px;margin-top:7px}.order strong{display:block}.section-head{display:flex;gap:15px;align-items:flex-start;justify-content:space-between}.empty{text-align:center;padding:32px;color:#737d85}@media(max-width:600px){.wrap{margin:22px auto}.card{padding:20px}.order{grid-template-columns:1fr}.top{padding:0 18px}}
+  </style>
+</head>
+<body>
+  <header class="top"><a class="brand" href="/index.html">IronSole</a><a href="/shop.html">Continue shopping</a></header>
+  <main class="wrap">
+    <section class="card login" id="login-card">
+      <div class="brand">MY IronSole ACCOUNT</div>
+      <h1 style="margin:15px 0 6px">Sign in with email</h1>
+      <p class="muted">We’ll send a one-time code to your email. You can use a Gmail address or another inbox. No password is needed.</p>
+      <div class="field"><label for="account-email">Email address</label><input id="account-email" type="email" autocomplete="email" placeholder="you@gmail.com" required></div>
+      <button class="btn secondary wide" id="send-code" type="button">Send one-time code</button>
+      <div class="field hidden" id="otp-area"><label for="account-otp">Six-digit code</label><input id="account-otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"></div>
+      <button class="btn wide hidden" id="verify-code" type="button" style="margin-top:4px">Verify and sign in</button>
+      <p class="status" id="account-status" role="status"></p>
+    </section>
+
+    <section class="card hidden" id="account-panel">
+      <div class="section-head"><div><div class="brand">MY IronSole ACCOUNT</div><h1 style="margin:13px 0 4px">Your orders</h1><p class="muted" id="account-email-label"></p></div><button class="btn secondary" id="sign-out" type="button">Sign out</button></div>
+      <div id="orders-list" class="orders"><div class="empty">Loading your orders…</div></div>
+    </section>
+  </main>
+  <script src="/js/api-config.js"></script>
+  <script src="/js/account.js"></script>
+</body>
+</html>

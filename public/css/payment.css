@@ -1,0 +1,92 @@
+/* Payment Gateway Specific Styles */
+
+.payment-section {
+    background: linear-gradient(135deg, var(--background) 0%, var(--muted) 100%);
+}
+
+.card-preview {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.card-preview.visa {
+    background: linear-gradient(135deg, #1a1f71 0%, #0f4c75 100%);
+}
+
+.card-preview.mastercard {
+    background: linear-gradient(135deg, #eb001b 0%, #f79e1b 100%);
+}
+
+.card-preview.amex {
+    background: linear-gradient(135deg, #006fcf 0%, #012169 100%);
+}
+
+.form-input.error {
+    border-color: #ff4444;
+    box-shadow: 0 0 0 3px rgba(255, 68, 68, 0.1);
+}
+
+.form-input.success {
+    border-color: #4CAF50;
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+}
+
+.payment-method:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.processing-overlay {
+    backdrop-filter: blur(10px);
+}
+
+.processing-content {
+    animation: fadeInUp 0.5s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.success-popup {
+    animation: popIn 0.5s ease;
+}
+
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* Security badges */
+.security-info {
+    border-left: 4px solid var(--accent);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 480px) {
+    .payment-methods {
+        grid-template-columns: 1fr;
+    }
+    
+    .card-preview {
+        padding: 20px;
+    }
+    
+    .card-number {
+        font-size: 1.2rem;
+    }
+}

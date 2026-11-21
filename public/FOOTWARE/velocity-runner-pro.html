@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velocity Runner Pro - Iron Sole</title>
+    <link rel="stylesheet" href="..//css/variables.css">
+    <link rel="stylesheet" href="..//css/base.css">
+    <link rel="stylesheet" href="..//css/buttons.css">
+    <link rel="stylesheet" href="..//css/navigation.css">
+    <link rel="stylesheet" href="..//css/sections.css">
+    <link rel="stylesheet" href="..//css/products.css">
+    <link rel="stylesheet" href="..//css/product-detail.css">
+    <link rel="stylesheet" href="..//css/footer.css">
+    <link rel="stylesheet" href="..//css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <img src="..//images/background/logo.png" alt="Iron Sole" class="logo-img">
+                    <span class="logo-text">IRON SOLE</span>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="../index.html" class="nav-link">Home</a>
+                    <a href="../shop.html" class="nav-link">Shop</a>
+                    <a href="../about.html" class="nav-link">About</a>
+                    <a href="../contact.html" class="nav-link">Contact</a>
+                </div>
+                
+                <div class="nav-actions">
+                    <button class="icon-btn search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="icon-btn cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Detail Section -->
+    <section class="product-detail">
+        <div class="container">
+            <div class="product-detail-content">
+                <div class="product-images">
+                    <img src="..//images/assets/product-1.jpg" alt="Velocity Runner Pro" class="main-image">
+                    <div class="favorite-heart" id="favorite-heart">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+                
+                <div class="product-info">
+                    <div class="breadcrumb">
+                        <a href="../index.html">Home</a> / <a href="../shop.html">Shop</a> / <span>Velocity Runner Pro</span>
+                    </div>
+                    
+                    <h1 class="product-title">Velocity Runner Pro</h1>
+                    <p class="product-category">Running</p>
+                    <p class="product-price">$149.99</p>
+                    
+                    <div class="product-description">
+                        <p>Engineered for speed with responsive cushioning and aerodynamic design. The Velocity Runner Pro features advanced foam technology and lightweight construction for maximum performance.</p>
+                    </div>
+                    
+                    <div class="product-options">
+                        <div class="size-selector">
+                            <label>Size:</label>
+                            <select id="product-size">
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                            </select>
+                        </div>
+                        
+                        <div class="color-selector">
+                            <label>Color:</label>
+                            <select id="product-color">
+                                <option value="black-silver">Black/Silver</option>
+                                <option value="navy-white">Navy/White</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="product-actions">
+                        <button class="btn btn-hero" id="add-to-cart-btn" data-product-id="1">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                        <button class="btn btn-ghost" id="add-to-favorite-btn">
+                            <i class="fas fa-heart"></i>
+                            Add to favorite
+                        </button>
+                    </div>
+                    
+                    <div class="product-features">
+                        <h3>Key Features</h3>
+                        <ul>
+                            <li>Responsive foam cushioning</li>
+                            <li>Lightweight aerodynamic design</li>
+                            <li>Breathable mesh upper</li>
+                            <li>Durable rubber outsole</li>
+                            <li>Enhanced energy return</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <img src="..//images/background/logo.png" alt="Iron Sole" class="footer-logo">
+                        <span class="footer-brand-text">IRON SOLE</span>
+                    </div>
+                    <p class="footer-description">
+                        Engineered for Endurance. Step Into Strength with premium athletic footwear.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="../shop.html">Shop All</a>
+                        <a href="../about.html">About Us</a>
+                        <a href="../contact.html">Contact</a>
+                        <a href="../cart.html">Cart</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Iron Sole. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="..//js/products.js"></script>
+    <script src="..//js/favorites.js"></script>
+    <script src="..//js/navigation.js"></script>
+    <script src="..//js/cart.js"></script>
+    <script src="..//js/product-page.js"></script>
+</body>
+</html>

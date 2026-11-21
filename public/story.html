@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story - IronSole</title>
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/buttons.css">
+    <link rel="stylesheet" href="/css/navigation.css">
+    <link rel="stylesheet" href="/css/sections.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="/css/sheo-experience.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .story-hero {
+            padding: 120px 0 80px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            text-align: center;
+            color: white;
+        }
+        .story-section {
+            padding: 80px 0;
+        }
+        .story-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+        .story-content:nth-child(even) {
+            direction: rtl;
+        }
+        .story-content:nth-child(even) > * {
+            direction: ltr;
+        }
+        .story-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 24px;
+        }
+        .story-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--muted-foreground);
+            margin-bottom: 16px;
+        }
+        .story-image {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .story-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        .timeline {
+            background: var(--card);
+            padding: 60px 0;
+            margin: 80px 0;
+        }
+        .timeline-item {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 60px;
+            align-items: center;
+        }
+        .timeline-year {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--accent);
+            min-width: 120px;
+        }
+        .timeline-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        .value-card {
+            background: var(--card);
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .value-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+        .value-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 24px;
+        }
+        @media (max-width: 768px) {
+            .story-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .timeline-item {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <img src="/images/background/logo.png" alt="IronSole" class="logo-img">
+                    <span class="logo-text">IronSole</span>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="shop.html" class="nav-link">Shop</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </div>
+                
+                <div class="nav-actions">
+                    <button class="icon-btn cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Story Hero -->
+    <section class="story-hero">
+        <div class="container">
+            <h1>OUR <span class="metallic-text">STORY</span></h1>
+            <p>From a vision of strength to the world's most trusted athletic footwear</p>
+        </div>
+    </section>
+
+    <!-- Story Content -->
+    <section class="story-section">
+        <div class="container">
+            <div class="story-content">
+                <div class="story-text">
+                    <h2>Born from <span class="metallic-text">Determination</span></h2>
+                    <p>IronSole was founded in 2018 by former Olympic athlete Marcus Steel, who experienced firsthand the limitations of existing athletic footwear during his competitive career.</p>
+                    <p>After retiring from professional sports, Marcus partnered with biomechanical engineer Dr. Sarah Chen to create footwear that could truly enhance athletic performance while providing unmatched durability.</p>
+                    <p>Their shared vision was simple: engineer shoes that could withstand the most demanding training while helping athletes reach their peak potential.</p>
+                </div>
+                <div class="story-image">
+                    <img src="/images/assets/product-1.jpg" alt="Founders">
+                </div>
+            </div>
+
+            <div class="story-content">
+                <div class="story-text">
+                    <h2>Innovation Through <span class="metallic-text">Science</span></h2>
+                    <p>Every IronSole shoe begins in our state-of-the-art research facility, where we analyze thousands of hours of athletic movement data to understand exactly what feet need during peak performance.</p>
+                    <p>Our proprietary IronCore™ technology combines advanced materials science with biomechanical engineering to create shoes that adapt to your unique movement patterns.</p>
+                    <p>We don't just make shoes – we engineer performance enhancement systems for your feet.</p>
+                </div>
+                <div class="story-image">
+                    <img src="/images/assets/product-5.jpg" alt="Innovation">
+                </div>
+            </div>
+
+            <div class="story-content">
+                <div class="story-text">
+                    <h2>Trusted by <span class="metallic-text">Champions</span></h2>
+                    <p>Today, IronSole is worn by professional athletes across 15 different sports, from Olympic sprinters to CrossFit champions to weekend warriors pushing their limits.</p>
+                    <p>Our commitment to quality has earned us partnerships with elite training facilities and sports medicine professionals worldwide.</p>
+                    <p>But our greatest pride comes from everyday athletes who trust IronSole to help them achieve their personal best, one step at a time.</p>
+                </div>
+                <div class="story-image">
+                    <img src="/images/assets/product-10.jpg" alt="Athletes">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="timeline">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 60px;">Our <span class="metallic-text">Journey</span></h2>
+            
+            <div class="timeline-item">
+                <div class="timeline-year">2018</div>
+                <div class="timeline-content">
+                    <h3>The Beginning</h3>
+                    <p>Marcus Steel and Dr. Sarah Chen founded IronSole with a mission to revolutionize athletic footwear through science and innovation.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">2019</div>
+                <div class="timeline-content">
+                    <h3>First Breakthrough</h3>
+                    <p>Launched our first shoe featuring IronCore™ technology, immediately gaining attention from professional athletes and sports scientists.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">2021</div>
+                <div class="timeline-content">
+                    <h3>Global Recognition</h3>
+                    <p>IronSole shoes worn by medal winners at the Tokyo Olympics, establishing our reputation on the world stage.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">2023</div>
+                <div class="timeline-content">
+                    <h3>Sustainability Initiative</h3>
+                    <p>Launched our eco-friendly production line using recycled materials without compromising performance or durability.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">2024</div>
+                <div class="timeline-content">
+                    <h3>The Future</h3>
+                    <p>Continuing to push boundaries with AI-powered customization and next-generation materials for the athletes of tomorrow.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values -->
+    <section class="story-section">
+        <div class="container">
+            <h2 style="text-align: center;">Our <span class="metallic-text">Values</span></h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <h3>Innovation</h3>
+                    <p>We never stop pushing the boundaries of what's possible in athletic footwear technology.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3>Excellence</h3>
+                    <p>Every shoe is crafted to meet the highest standards of performance and quality.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Sustainability</h3>
+                    <p>We're committed to protecting the planet while creating products that last.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <img src="/images/background/logo.png" alt="IronSole" class="footer-logo">
+                        <span class="footer-brand-text">IronSole</span>
+                    </div>
+                    <p class="footer-description">
+                        Engineered for Endurance. Step Into Strength with premium athletic footwear.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="shop.html">Shop All</a>
+                        <a href="about.html">About Us</a>
+                        <a href="contact.html">Contact</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 IronSole. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/navigation.js"></script>
+    <script src="/js/cart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+        });
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('ironSoleCart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCount = document.querySelector('.cart-count');
+            if (cartCount) {
+                cartCount.textContent = totalItems;
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="/js/sheo-experience.js" defer></script>
+</body>
+</html>

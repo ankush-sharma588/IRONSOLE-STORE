@@ -1,0 +1,38 @@
+/* CSS Variables and Design System */
+:root {
+    /* Iron Sole Brand Colors */
+    --background: hsl(0, 0%, 11%);
+    --foreground: hsl(0, 0%, 98%);
+    --card: hsl(0, 0%, 15%);
+    --card-foreground: hsl(0, 0%, 98%);
+    --primary: hsl(0, 0%, 11%);
+    --primary-foreground: hsl(0, 0%, 98%);
+    --secondary: hsl(0, 0%, 75%);
+    --secondary-foreground: hsl(0, 0%, 11%);
+    --muted: hsl(0, 0%, 20%);
+    --muted-foreground: hsl(0, 0%, 60%);
+    --accent: hsl(4, 100%, 60%);
+    --accent-foreground: hsl(0, 0%, 98%);
+    --border: hsl(0, 0%, 25%);
+    --input: hsl(0, 0%, 20%);
+    
+    /* Custom tokens */
+    --metallic: hsl(0, 0%, 75%);
+    --metallic-light: hsl(0, 0%, 85%);
+    --dark-charcoal: hsl(0, 0%, 11%);
+    --iron-red: hsl(4, 100%, 60%);
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(0, 0%, 8%) 0%, hsl(0, 0%, 15%) 100%);
+    --gradient-metallic: linear-gradient(135deg, hsl(0, 0%, 70%) 0%, hsl(0, 0%, 85%) 50%, hsl(0, 0%, 70%) 100%);
+    --gradient-power: linear-gradient(90deg, hsl(4, 100%, 60%) 0%, hsl(0, 100%, 50%) 100%);
+    
+    /* Shadows */
+    --shadow-glow: 0 0 40px hsl(4, 100%, 60%, 0.3);
+    --shadow-card: 0 10px 30px hsl(0, 0%, 0%, 0.5);
+    --shadow-metallic: 0 4px 20px hsl(0, 0%, 75%, 0.2);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}

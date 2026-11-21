@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - IronSole</title>
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/buttons.css">
+    <link rel="stylesheet" href="/css/navigation.css">
+    <link rel="stylesheet" href="/css/sections.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="/css/sheo-experience.css">
+    <link rel="stylesheet" href="/css/payment.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .payment-section {
+            padding: 120px 0 80px;
+            min-height: 80vh;
+        }
+        .payment-container {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 60px;
+        }
+        .payment-form {
+            background: var(--card);
+            padding: 40px;
+            border-radius: 16px;
+        }
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        .payment-method {
+            padding: 20px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .payment-method.active {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, var(--accent), #ff6b35);
+            color: white;
+        }
+        .payment-method i {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .card-form {
+            display: none;
+        }
+        .card-form.active {
+            display: block;
+        }
+        .form-group {
+            margin-bottom: 24px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--foreground);
+        }
+        .form-input {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            background: var(--background);
+            color: var(--foreground);
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 16px;
+        }
+        .card-preview {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            padding: 24px;
+            color: white;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        .card-preview::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+        .card-number {
+            font-size: 1.5rem;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+            margin: 16px 0;
+        }
+        .card-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+        }
+        .card-holder {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+        .card-expiry {
+            font-family: 'Courier New', monospace;
+        }
+        .card-brand {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+        }
+        .security-info {
+            background: var(--muted);
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+        .security-info h4 {
+            margin-bottom: 8px;
+            color: var(--accent);
+        }
+        .order-summary {
+            background: var(--card);
+            padding: 40px;
+            border-radius: 16px;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        .summary-item {
+            display: flex;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .item-image {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .item-details {
+            flex: 1;
+        }
+        .item-name {
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+        .item-options {
+            font-size: 14px;
+            color: var(--muted-foreground);
+        }
+        .item-price {
+            font-weight: bold;
+            color: var(--accent);
+        }
+        .summary-totals {
+            padding-top: 24px;
+        }
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .total-row.final {
+            font-size: 20px;
+            font-weight: bold;
+            border-top: 1px solid var(--border);
+            padding-top: 16px;
+        }
+        .processing-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .processing-content {
+            background: var(--card);
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+            max-width: 400px;
+        }
+        .processing-spinner {
+            font-size: 3rem;
+            color: var(--accent);
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .success-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--card);
+            border: 2px solid #4CAF50;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            display: none;
+            z-index: 1001;
+            max-width: 500px;
+            text-align: center;
+        }
+        .popup-icon {
+            font-size: 4rem;
+            color: #4CAF50;
+            margin-bottom: 24px;
+        }
+        .upi-option {
+            transition: all 0.3s ease;
+        }
+        .upi-option:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+        }
+        .upi-option.active {
+            border-color: var(--accent) !important;
+            background: linear-gradient(135deg, var(--accent), #ff6b35) !important;
+            color: white !important;
+        }
+        .upi-section {
+            transition: all 0.3s ease;
+            display: none;
+        }
+        .upi-section.active {
+            display: block;
+        }
+        #qr-code-container {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+        .qr-payment-info {
+            background: var(--muted);
+            padding: 16px;
+            border-radius: 8px;
+            margin: 16px 0;
+            border-left: 4px solid var(--accent);
+        }
+        .payment-timer {
+            background: rgba(255, 107, 53, 0.1);
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            margin: 16px 0;
+            font-weight: 500;
+        }
+        .timer-text {
+            color: var(--accent);
+            font-size: 18px;
+        }
+        .payment-steps {
+            background: var(--muted);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 16px 0;
+        }
+        .step {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            font-size: 14px;
+        }
+        .step-number {
+            background: var(--accent);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        @media (max-width: 768px) {
+            .payment-container {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <img src="/images/background/logo.png" alt="IronSole" class="logo-img">
+                    <span class="logo-text">IronSole</span>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="shop.html" class="nav-link">Shop</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </div>
+                
+                <div class="nav-actions">
+                    <button class="icon-btn cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Payment Section -->
+    <section class="payment-section">
+        <div class="container">
+            <h1 style="margin-bottom: 48px;">Secure <span class="metallic-text">Payment</span></h1>
+            
+            <div class="payment-container">
+                <!-- Payment Form -->
+                <div class="payment-form">
+                    <!-- Payment Methods -->
+                    <div class="payment-methods">
+                        <div class="payment-method active" data-method="card">
+                            <i class="fas fa-credit-card"></i>
+                            <div>Credit/Debit Card</div>
+                        </div>
+                        <div class="payment-method" data-method="upi">
+                            <i class="fas fa-lock"></i>
+                            <div>Razorpay Checkout</div>
+                        </div>
+                        <div class="payment-method" data-method="wallet">
+                            <i class="fas fa-wallet"></i>
+                            <div>Digital Wallet</div>
+                        </div>
+                    </div>
+
+                    <!-- Card Payment Form -->
+                    <div id="card-form" class="card-form active">
+                        <div class="card-preview">
+                            <div class="card-brand" id="card-brand">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <div class="card-number" id="preview-number">**** **** **** ****</div>
+                            <div class="card-details">
+                                <div>
+                                    <div style="font-size: 0.8rem; opacity: 0.8;">CARD HOLDER</div>
+                                    <div class="card-holder" id="preview-name">YOUR NAME</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 0.8rem; opacity: 0.8;">EXPIRES</div>
+                                    <div class="card-expiry" id="preview-expiry">MM/YY</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form id="payment-form">
+                            <div class="form-group">
+                                <label for="cardNumber">Card Number *</label>
+                                <input type="text" id="cardNumber" class="form-input" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="cardName">Cardholder Name *</label>
+                                <input type="text" id="cardName" class="form-input" placeholder="John Doe" required>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="cardExpiry">Expiry Date *</label>
+                                    <input type="text" id="cardExpiry" class="form-input" placeholder="MM/YY" maxlength="5" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cardCVV">CVV *</label>
+                                    <input type="text" id="cardCVV" class="form-input" placeholder="123" maxlength="4" required>
+                                </div>
+                            </div>
+
+                            <div class="security-info">
+                                <h4><i class="fas fa-shield-alt"></i> Security Information</h4>
+                                <p>Your payment information is encrypted and secure. We never store your card details.</p>
+                            </div>
+
+                            <button type="submit" class="btn btn-hero" style="width: 100%; padding: 16px;">
+                                <i class="fas fa-lock"></i>
+                                Pay Now
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Razorpay Checkout -->
+                    <div id="upi-form" class="card-form active">
+                        <div id="upi-qr-section" class="upi-section active">
+                            <div style="text-align:center;margin-bottom:24px;">
+                                <h4 style="margin-bottom:16px;color:var(--accent);">Secure payment with Razorpay</h4>
+                                <div id="qr-code-container" style="display:block;padding:20px;background:white;border-radius:12px;margin:20px 0;max-width:100%;">
+                                    <p style="padding:24px;color:#555;text-align:center;">Creating your secure payment order…</p>
+                                </div>
+                                <div style="background:var(--muted);padding:16px;border-radius:8px;margin-bottom:16px;">
+                                    <p style="margin:0;font-size:14px;"><strong>Amount due online:</strong> <span id="qr-amount">₹0</span></p>
+                                    <p id="payment-order-line" style="margin:8px 0 0;font-size:14px;"></p>
+                                    <p style="margin:8px 0 0;font-size:12px;color:var(--accent);"><strong>Status:</strong> <span id="qr-status">Preparing payment…</span></p>
+                                </div>
+                                <div style="background:rgba(76,175,80,.1);border:1px solid #4CAF50;border-radius:8px;padding:12px;margin-bottom:16px;">
+                                    <p style="margin:0;font-size:14px;color:#287a43;font-weight:500;">Protected gateway checkout</p>
+                                    <p style="margin:4px 0 0;font-size:12px;color:var(--muted-foreground);">Use the UPI, card or other payment methods enabled for the merchant account.</p>
+                                </div>
+                                <div class="payment-timer" id="payment-timer" style="display:none;">
+                                    <div class="timer-text">Stock remains reserved until the order is cancelled or payment is resolved.</div>
+                                </div>
+                            </div>
+                            <button id="pay-now-button" type="button" class="btn btn-hero" style="width:100%;padding:16px;" disabled>
+                                <i class="fas fa-lock"></i> Pay securely with Razorpay
+                            </button>
+                            <p style="font-size:12px;color:#777;text-align:center;margin-top:12px;">Your payment is confirmed only after Razorpay verifies capture with the IronSole backend.</p>
+                        </div>
+                    </div>
+
+                            <button id="cancel-order-button" type="button" class="btn btn-outline" style="display:none;width:100%;margin-top:10px;padding:12px;">
+                                Cancel unpaid order
+                            </button>
+
+                    <!-- Cash on Delivery summary; any shipping fee is still collected online above. -->
+                    <div id="cod-payment-panel" class="card-form" style="display:none;padding:18px;border:1px solid #d8e4dc;border-radius:12px;background:#f5fbf7">
+                        <h4 style="margin:0 0 10px;color:#176b3a">Cash on Delivery</h4>
+                        <p id="cod-payment-message" style="margin:0 0 10px;line-height:1.6;color:#344054">Your remaining balance will be collected when your parcel arrives.</p>
+                        <p style="margin:0;font-weight:700">Balance due at delivery: <span id="cod-payment-amount">₹0</span></p>
+                    </div>
+
+                    <!-- Wallet Payment Form -->
+                    <div id="wallet-form" class="card-form">
+                        <div class="payment-methods" style="margin-bottom: 24px;">
+                            <div class="payment-method" data-wallet="paytm">
+                                <i class="fas fa-mobile-alt"></i>
+                                <div>Paytm</div>
+                            </div>
+                            <div class="payment-method" data-wallet="phonepe">
+                                <i class="fas fa-phone"></i>
+                                <div>PhonePe</div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-hero" style="width: 100%; padding: 16px;" onclick="processWalletPayment()">
+                            <i class="fas fa-wallet"></i>
+                            Pay with Wallet
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="order-summary">
+                    <h3 style="margin-bottom: 24px;">Payment Summary</h3>
+                    
+                    <div id="payment-items">
+                        <!-- Items will be loaded here -->
+                    </div>
+
+                    <div class="summary-totals">
+                        <div class="total-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">₹0</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Shipping:</span>
+                            <span id="shipping">₹0</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Tax:</span>
+                            <span id="tax">₹0</span>
+                        </div>
+                        <div class="total-row final">
+                            <span>Total:</span>
+                            <span id="total">₹0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <img src="/images/background/logo.png" alt="IronSole" class="footer-logo">
+                        <span class="footer-brand-text">IronSole</span>
+                    </div>
+                    <p class="footer-description">
+                        Engineered for Endurance. Step Into Strength with premium athletic footwear.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="shop.html">Shop All</a>
+                        <a href="about.html">About Us</a>
+                        <a href="contact.html">Contact</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 IronSole. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/navigation.js"></script>
+    <script src="/js/cart.js"></script>
+    <script src="/js/api-config.js"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="/js/working-upi-payment.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="/js/sheo-experience.js" defer></script>
+</body>
+</html>
