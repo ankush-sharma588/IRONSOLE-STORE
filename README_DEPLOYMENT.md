@@ -7,7 +7,7 @@ This package contains the storefront, server-side order/payment API, customer em
 - Existing IronSole storefront and the 99-product catalogue with its image assets.
 - Customer account at `/account.html`, using email OTP and showing orders that belong to the signed-in email.
 - Checkout email verification before a Razorpay order can be created.
-- Admin panel at `/admin.html`, protected by a one-time email code. Only the configured `ADMIN_EMAIL` receives the admin role.
+- Admin panel at `/admin.html`, protected by a one-time email code. Only the configured `ADMIN_EMAILS` receives the admin role.
 - Brevo transactional email API integration over HTTPS for OTP sign-in, payment confirmation and order-status notifications. OTPs expire after 10 minutes, resend is throttled, incorrect attempts are limited, and OTPs are stored as keyed hashes rather than plaintext.
 - Razorpay Standard Checkout, server-side order creation, signature verification and signed `payment.captured`, `payment.failed`, `refund.processed` and `refund.failed` webhooks.
 - Durable webhook inbox with event-ID deduplication, processing leases and retry-safe business handlers.
@@ -70,7 +70,7 @@ The Render Blueprint explicitly selects the Free plan in the Singapore region (a
    | `MONGODB_URI` | Atlas Free connection string |
    | `JWT_SECRET` | At least 32 random characters |
    | `OTP_HASH_SECRET` | A different secret, at least 32 random characters |
-   | `ADMIN_EMAIL` | Exact admin email address (must be an inbox you control) |
+   | `ADMIN_EMAILS` | Exact admin email address (must be an inbox you control) |
    | `BREVO_API_KEY` | Brevo API key |
    | `BREVO_SENDER_EMAIL` | Verified Brevo sender address |
    | `BREVO_SENDER_NAME` | `IronSole` |
@@ -80,7 +80,7 @@ The Render Blueprint explicitly selects the Free plan in the Singapore region (a
    | `FRONTEND_URL` | Exact Vercel production origin, no trailing slash; comma-separated additional allowed origins if needed |
    | `NODE_ENV` | `production` |
 
-4. Remove any old `ADMIN_PASSWORD` environment variable; admin access now uses OTP and `ADMIN_EMAIL`.
+4. Remove any old `ADMIN_PASSWORD` environment variable; admin access now uses OTP and `ADMIN_EMAILS`.
 5. Deploy and check `https://YOUR_RENDER_SERVICE.onrender.com/api/health`.
 
 ## 4. Deploy the storefront to Vercel
@@ -140,8 +140,11 @@ The merchant account, KYC, agreement and settlement details must belong to an el
 
 ## 6. How login works
 
+See [ADMIN_SETUP.md](ADMIN_SETUP.md) for the first-admin setup, Render variables, OTP login and inventory initialization checklist. The administrator email is not hard-coded: set `ADMIN_EMAILS` to an inbox controlled by the store owner in Render.
+
+
 - **Customer:** `/account.html` sends a code to the entered email. `/checkout.html` also prompts for email OTP and will not continue to payment until that exact email is verified. Customers can only view their own order history.
-- **Admin:** `/admin.html` sends a code to the single email configured as `ADMIN_EMAIL`. Only a verified OTP for that address receives an admin token and can access inventory/order-management endpoints.
+- **Admin:** `/admin.html` sends a code to the single email configured as `ADMIN_EMAILS`. Only a verified OTP for that address receives an admin token and can access inventory/order-management endpoints.
 - OTP lifetime is 10 minutes, the resend interval is 60 seconds, and each code allows at most five incorrect attempts. API rate limits also apply.
 - Customer sign-in tokens last 30 days; admin tokens last 12 hours. Sign out to clear the browser session.
 
@@ -185,7 +188,7 @@ Serve the generated `dist/` directory with a local static web server. To call a 
 ## Security and operational notes
 
 - Brevo API keys, Razorpay secrets, JWT secret, OTP hash secret and webhook secret must remain in Render environment variables. Never put them in public JavaScript, Vercel-published files or Git.
-- Email OTP is an email inbox check, not a substitute for stronger controls for sensitive administrative actions. Keep `ADMIN_EMAIL` private and enable account security on the mailbox.
+- Email OTP is an email inbox check, not a substitute for stronger controls for sensitive administrative actions. Keep `ADMIN_EMAILS` private and enable account security on the mailbox.
 - The customer token is sent as a Bearer token to the API. Keep the storefront free of untrusted scripts and third-party code; a production-hardening pass should consider HttpOnly secure cookies and CSRF protections.
 - Razorpay webhooks are verified against the untouched raw request body before JSON parsing. `payment.captured` is the event that confirms online funds; `payment.failed` does not mark an order paid. Webhook event IDs are stored uniquely and business handlers are designed for provider retries.
 - A checkout idempotency key binds a customer's cart/payment details to one order. Reusing the same key with different checkout details is rejected.

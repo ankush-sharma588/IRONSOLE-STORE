@@ -77,6 +77,11 @@ function initializeAnimations() {
     `;
     document.head.appendChild(style);
 
+    // Keep product cards visible immediately. A delayed intersection animation on
+    // catalogue cards can make the store look empty on slower devices or browsers.
+    const animateElements = document.querySelectorAll('.feature-card');
+    if (!animateElements.length || !('IntersectionObserver' in window)) return;
+
     const observerOptions = {
         threshold: 0.1,
         rootMargin: '0px 0px -50px 0px'
@@ -86,11 +91,11 @@ function initializeAnimations() {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.style.animation = 'fadeInUp 0.6s ease-out forwards';
+                observer.unobserve(entry.target);
             }
         });
     }, observerOptions);
 
-    const animateElements = document.querySelectorAll('.feature-card, .product-card');
     animateElements.forEach(el => {
         el.style.opacity = '0';
         el.style.transform = 'translateY(30px)';

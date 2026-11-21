@@ -3,16 +3,13 @@ const crypto = require('crypto');
 const { randomInt } = require('crypto');
 const OtpChallenge = require('../models/OtpChallenge');
 const { createToken, authenticate, requireCustomer } = require('../middleware/requireAdmin');
+const { normalizeEmail, getAdminEmails } = require('../utils/adminAllowlist');
 
 const router = express.Router();
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const OTP_TTL_MS = 10 * 60 * 1000;
 const OTP_RESEND_MS = 60 * 1000;
 const OTP_MAX_ATTEMPTS = 5;
-
-function normalizeEmail(value) {
-  return String(value || '').trim().toLowerCase();
-}
 
 function hashOtp(email, otp) {
   const secret = String(process.env.OTP_HASH_SECRET || process.env.JWT_SECRET || '');
@@ -119,8 +116,7 @@ router.post('/verify-otp', async (req, res, next) => {
       attempts: { $lt: OTP_MAX_ATTEMPTS }
     });
     if (!consumed) return res.status(409).json({ success: false, message: 'This code was already used. Request a new code.' });
-    const adminEmail = normalizeEmail(process.env.ADMIN_EMAIL);
-    const role = adminEmail && email === adminEmail ? 'admin' : 'customer';
+    const role = getAdminEmails().has(email) ? 'admin' : 'customer';
     const now = Math.floor(Date.now() / 1000);
     const expiresIn = role === 'admin' ? 12 * 60 * 60 : 30 * 24 * 60 * 60;
     const token = createToken({ sub: email, email, role, iat: now, exp: now + expiresIn });

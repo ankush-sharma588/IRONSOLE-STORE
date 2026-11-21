@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "check": "node --check server.js && node --check routes/auth.js && node --check routes/account.js && node --check routes/orders.js && node --check routes/inventory.js && node --check routes/payment.js && node --check routes/webhooks.js && node --check routes/delivery.js && node --check middleware/requireAdmin.js && node --check models/Order.js && node --check models/OtpChallenge.js && node --check models/GatewayEvent.js && node --check utils/inventoryReservations.js && node --check utils/refunds.js && node --check utils/brevoEmail.js"
+    "check": "node --check server.js && node --check routes/auth.js && node --check routes/account.js && node --check routes/orders.js && node --check routes/inventory.js && node --check routes/payment.js && node --check routes/webhooks.js && node --check routes/delivery.js && node --check middleware/requireAdmin.js && node --check utils/adminAllowlist.js && node --check models/Order.js && node --check models/OtpChallenge.js && node --check models/GatewayEvent.js && node --check utils/inventoryReservations.js && node --check utils/refunds.js && node --check utils/brevoEmail.js"
   },
   "engines": {
     "node": ">=18"

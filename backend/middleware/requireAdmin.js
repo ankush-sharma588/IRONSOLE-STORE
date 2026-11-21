@@ -1,4 +1,5 @@
 const crypto = require('crypto');
+const { getAdminEmails } = require('../utils/adminAllowlist');
 
 function safeEqual(left, right) {
   const a = Buffer.from(String(left || ''));
@@ -39,6 +40,16 @@ function authenticate(req, res, next) {
   const token = authorization.startsWith('Bearer ') ? authorization.slice(7) : '';
   const user = verifyToken(token);
   if (!user) return res.status(401).json({ success: false, message: 'Please sign in again.' });
+
+  // Admin access is tied to the current server-side allowlist on every request.
+  // Removing an address from ADMIN_EMAILS revokes its existing admin token.
+  if (user.role === 'admin') {
+    const tokenEmail = String(user.sub || '').trim().toLowerCase();
+    if (!tokenEmail || !getAdminEmails().has(tokenEmail)) {
+      return res.status(401).json({ success: false, message: 'Admin access has changed. Please sign in again.' });
+    }
+  }
+
   req.user = user;
   if (user.role === 'admin') req.admin = user;
   if (user.role === 'customer') req.customer = user;

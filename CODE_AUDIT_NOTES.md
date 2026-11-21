@@ -65,3 +65,10 @@ Audit source: `IRONSOLE_AUDITED_CART_FIXES(1).zip` (uploaded 2026-11-21).
 - Backend `npm run check` passed.
 - All standalone frontend JavaScript files and all 8 inline HTML scripts passed Node syntax checks.
 - No live Vercel deployment, Render CORS update, MongoDB connection, provider payment or email integration was performed as part of packaging.
+
+## Follow-up storefront visibility and admin access fixes
+
+- Removed `.products-grid` from the scroll-reveal target list so the product catalogue is never hidden pending an IntersectionObserver callback. Added a defensive CSS visibility rule for the grid if another script later adds the reveal class.
+- Stopped `initializeAnimations()` from setting `.product-card` elements to `opacity: 0`; only non-catalogue feature cards use the delayed reveal animation now. Added an IntersectionObserver support check and unobserves feature cards after their entrance animation.
+- Tightened admin session validation: every admin API request now compares the signed token identity with the current server-side `ADMIN_EMAILS`. Changing the configured administrator immediately invalidates the previous administrator's session.
+- Added `ADMIN_SETUP.md` with the Render/Brevo setup and the steps to set real per-size/per-colour stock before accepting orders. No administrator email or secret is embedded in source code.
