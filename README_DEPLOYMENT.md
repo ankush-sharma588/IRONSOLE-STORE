@@ -1,6 +1,6 @@
 # IronSole — Vercel storefront + Render API + Razorpay + Brevo email OTP
 
-This package contains the storefront, server-side order/payment API, customer email sign-in, admin console, inventory management and one-time delivery verification. Vercel publishes the static files from `public/`; Render runs the Node API from `backend/`; MongoDB Atlas Free stores orders and stock. Vercel does not host this Express backend in this deployment design.
+This package contains the storefront, server-side order/payment API, customer email sign-in, admin console, inventory management and one-time delivery verification. Vercel builds the static files from `public/` into `dist/` using the public `API_BASE_URL` environment variable; Render runs the Node API from `backend/`; MongoDB Atlas Free stores orders and stock. Vercel does not host this Express backend in this deployment design.
 
 ## Included
 
@@ -85,29 +85,40 @@ The Render Blueprint explicitly selects the Free plan in the Singapore region (a
 
 ## 4. Deploy the storefront to Vercel
 
-This project is a plain static HTML/CSS/JavaScript site. Vercel serves the `public/` directory; the Express API remains on Render. The root `vercel.json` sets `outputDirectory` to `public`, with no framework build step.
+This project is a plain static HTML/CSS/JavaScript site. The root build script copies `public/` into `dist/` and generates `dist/js/api-config.js` from `API_BASE_URL`. The Express API remains on Render. No frontend build dependencies are required; Node.js 18 or newer is sufficient.
+
+### Configure the frontend environment variable
+
+1. In the Vercel project, open **Settings → Environment Variables**.
+2. Add `API_BASE_URL` with the value `https://ironsole-store-api-shs9.onrender.com` (or your actual Render API origin).
+3. Select **Production**. Also select **Preview** only if you intend to build preview deployments; Render CORS must separately allow any preview origin you plan to use.
+4. Save the variable. It is a public API base URL, not a secret. Never put Brevo, Razorpay, MongoDB or JWT secrets in Vercel frontend variables.
+
+For local builds, copy `.env.example` to `.env`. The `.env` file is ignored by Git:
+
+```bash
+cp .env.example .env
+npm run build
+```
 
 ### Option A — Git deployment (recommended)
 
 1. Push the complete project folder to a GitHub repository. Keep the repository private if it contains business data; never commit `.env`, API keys, database passwords or gateway secrets.
-2. In Vercel, choose **Add New → Project**, import the repository and set the **Root Directory** to the project root (the folder containing `vercel.json` and `render.yaml`).
-3. Set **Framework Preset** to **Other**. Leave Build Command empty. Set **Output Directory** to `public` (or allow `vercel.json` to provide it). Do not set the Root Directory to `public`, because `vercel.json` is at the repository root.
-4. Deploy. Vercel will provide a production URL such as `https://your-project.vercel.app`.
+2. In Vercel, import the repository and set the **Root Directory** to the project root (the folder containing `vercel.json`, `package.json` and `render.yaml`). Do not set the Root Directory to `public`.
+3. Set **Framework Preset** to **Other**. The repository `vercel.json` configures Build Command `npm run build` and Output Directory `dist`.
+4. Confirm the `API_BASE_URL` Vercel environment variable is saved, then deploy. Vercel will provide a production URL such as `https://your-project.vercel.app`.
 
 ### Option B — Vercel CLI from the ZIP
 
-1. Extract this ZIP on your computer and open a terminal in the extracted project root (the directory containing `vercel.json`).
-2. Install the Vercel CLI and sign in: `npm i -g vercel` then `vercel login`.
-3. Run `vercel` for a preview deployment, then `vercel --prod` for production after configuration.
-
-Vercel's dashboard deploy flow is Git-based; for a ZIP, extract it and deploy the project directory with the CLI.
+1. Extract this ZIP and open a terminal in `IRONSOLE_STORE/` (the directory containing `vercel.json` and `package.json`).
+2. Copy `.env.example` to `.env` and check `API_BASE_URL`; install/sign in to the Vercel CLI with `npm i -g vercel` and `vercel login`.
+3. Run `vercel` for a preview deployment, then `vercel --prod` for production. The `vercel.json` file runs the build command automatically. For Git-connected deployments, also set `API_BASE_URL` in the Vercel dashboard as described above.
 
 ### Connect Vercel to the Render API
 
-1. After Render deploys, copy its service URL, for example `https://ironsole-store-api.onrender.com`.
-2. Edit `public/js/api-config.js` and replace `https://YOUR_RENDER_SERVICE.onrender.com` with the actual Render URL. This file is public, so it must contain only the API's public base URL—not credentials. Commit and redeploy to Vercel.
-3. In Render, set `FRONTEND_URL` to the exact Vercel production origin, for example `https://your-project.vercel.app` (no trailing slash). If you also want preview deployments to call the API, add each permitted preview origin as a comma-separated value. Avoid allowing every origin.
-4. Confirm `https://YOUR_RENDER_SERVICE.onrender.com/api/health` returns JSON with `success: true`, then test customer OTP from the Vercel site.
+1. The frontend build injects `API_BASE_URL` into generated browser configuration. Do not edit `public/js/api-config.js` for normal deployments.
+2. In Render, set `FRONTEND_URL` to the exact Vercel production origin, for example `https://your-project.vercel.app` (no trailing slash). Preserve any other explicitly required origins as comma-separated values. Avoid allowing every origin.
+3. Confirm `https://ironsole-store-api-shs9.onrender.com/api/health` returns JSON with `success: true`, then test customer OTP from the Vercel production site. A deployment build alone does not verify live MongoDB, Razorpay or Brevo integrations.
 
 `netlify.toml` is retained only as an optional Netlify configuration; it is not used by Vercel.
 
@@ -156,6 +167,11 @@ Never mix Test and Live keys or webhook configurations.
 ## Local development
 
 ```bash
+# From the project root: configure the public frontend API URL.
+cp .env.example .env
+npm run build
+
+# Configure the backend separately; this file contains private service secrets.
 cd backend
 cp .env.example .env
 # Fill in Atlas Free, JWT/OTP secrets, Brevo, Razorpay TEST and FRONTEND_URL values
@@ -164,7 +180,7 @@ npm run check
 npm start
 ```
 
-Serve `public/` with a local static web server. For direct local API calls, temporarily set `window.SHEO_API_BASE = 'http://localhost:3000'` in `public/js/api-config.js` and add the corresponding local origin to CORS while developing. Razorpay webhook testing requires a publicly reachable backend URL.
+Serve the generated `dist/` directory with a local static web server. To call a local backend, set `API_BASE_URL=http://localhost:3000` in the project-root `.env` before running `npm run build`; the build script permits HTTP only for localhost. Add the corresponding local frontend origin to backend CORS while developing. Razorpay webhook testing requires a publicly reachable backend URL.
 
 ## Security and operational notes
 

@@ -1,0 +1,12 @@
+{
+  "name": "ironsole-storefront",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IronSole static storefront build configuration",
+  "scripts": {
+    "build": "node scripts/build.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

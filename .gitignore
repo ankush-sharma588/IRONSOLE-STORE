@@ -1,5 +1,15 @@
+# Environment files (keep .env.example tracked)
+.env
+.env.*
+!.env.example
 backend/.env
+
+# Dependencies and build output
+node_modules/
 backend/node_modules/
+dist/
 backend/coverage/
+
+# Local output
 *.log
 .DS_Store

@@ -1,0 +1,3 @@
+Patch base: contents of IRONSOLE_STORE/ from the uploaded IRONSOLE_AUDITED_CART_FIXES(1).zip.
+The patch is not guaranteed to apply to an unrelated or independently modified GitHub checkout.
+Use GIT_PUSH_INSTRUCTIONS.md; run `git apply --check` before applying the patch.

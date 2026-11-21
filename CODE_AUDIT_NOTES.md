@@ -52,3 +52,16 @@ Audit source: `IRONSOLE_AUDITED_CART_FIXES(1).zip` (uploaded 2026-11-21).
 - No Razorpay Test Mode payment, webhook replay, refund, payment-session reconciliation or settlement integration test was run.
 - No Brevo email delivery test was run.
 - No full browser/device checkout, COD collection, refund, or deployed Vercel/Render test was run.
+
+### Deployment configuration added in the packaged revision
+- Added a dependency-free root build script that copies `public/` to `dist/` and generates `dist/js/api-config.js` from `API_BASE_URL` at build time.
+- Local builds read `API_BASE_URL` from the root `.env`; Vercel builds read the same variable from Vercel Project Settings → Environment Variables.
+- Updated `vercel.json` to run `npm run build` and publish `dist/`. The generated API config receives a no-store response header.
+- Added a root `.env.example` containing only the public API origin and updated `.gitignore` so real `.env` files, dependencies and `dist/` are not committed.
+- The API base URL is public browser configuration. MongoDB, Brevo, Razorpay and signing secrets remain backend-only Render environment variables.
+
+### Additional verification for the deployment update
+- Root `npm run build` passed using the provided `.env.example` value; generated `dist/js/api-config.js` passed `node --check` and contained the expected Render API origin.
+- Backend `npm run check` passed.
+- All standalone frontend JavaScript files and all 8 inline HTML scripts passed Node syntax checks.
+- No live Vercel deployment, Render CORS update, MongoDB connection, provider payment or email integration was performed as part of packaging.
